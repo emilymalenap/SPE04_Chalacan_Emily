@@ -1,4 +1,4 @@
-# SPE04_Chalacan_Emily
+# Práctica SPE04: Memoria Compartida POSIX (IPC)
 - Asignatura: Sistemas Operativos
 - Fecha: Diciembre 2026
 ## Descripción
@@ -6,7 +6,9 @@ Comunicación entre dos procesos independientes en C mediante memoria compartida
 ## Archivos
 - `comun.h`: archivo de cabecera compartido que define el nombre del segmento (`NOMBRE_SHM`), el tamaño máximo del texto (`TAM_MSG = 256`) y la estructura `DatosCompartidos`.
 - `emisor.c`: crea el segmento, envia el mensaje, espera la respuesta y elimina el segmento al terminar.
-- `receptor.c`: abre el segmento existente y aplica la **Opcion B** (cuenta vocales y devuelve el texto en mayúsculas).
+- `receptor.c`: abre el segmento creado por el emisor, espera el mensaje, lo procesa y devuelve la respuesta. 
+## Modificación realizada (Opción B)
+Se modificó únicamente el bloque de procesamiento en `receptor.c`. Esta opción sugiere los siguientes cambios: cuenta vocales y devuelve el texto en mayúsculas.
 ## Compilacion
 ```bash
 gcc -Wall -Wextra emisor.c -o emisor -lrt
