@@ -9,13 +9,13 @@ Comunicación entre dos procesos independientes en C mediante memoria compartida
 - `receptor.c`: abre el segmento creado por el emisor, espera el mensaje, lo procesa y devuelve la respuesta. 
 ## Modificación realizada (Opción B)
 Se modificó únicamente el bloque de procesamiento en `receptor.c`. Esta opción sugiere los siguientes cambios: cuenta vocales y devuelve el texto en mayúsculas.
-## Compilacion
+## Compilación
 ```bash
 gcc -Wall -Wextra emisor.c -o emisor -lrt
 gcc -Wall -Wextra receptor.c -o receptor -lrt
 ```
 La bandera `-lrt` se agrega para enlazar correctamente las funciones `shm_open` y `shm_unlink`.
-## Ejecucion (en dos terminales)
+## Ejecución (en dos terminales)
 1. Terminal 1: ejecutar `./emisor` y escribir un mensaje (ejemplo: `hola linux`).
 2. Terminal 2 (opcional): ejecutar `ls -la /dev/shm` para comprobar que existe `ipc_practica_clase`.
 3. Terminal 2: ejecutar `./receptor`.
